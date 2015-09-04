@@ -51,3 +51,64 @@ share
 ```
 export PATH = "~/racket/bin:$PATH"
 ```
+
+
+#Clojure
+(setup for emacs driven development)
+
+Basically will need `clojure`, `nREPL` and `cider` 
+
+- Install leiningen (this will have both clojure and nREPL and many more stuff)
+
+```
+brew install leiningen
+```
+
+- to install [cider](https://github.com/clojure-emacs/cider), add this on `Cask` file
+```
+(depends-on "cider")
+```
+
+### To Run
+
+- create a file `ex1.clj`
+-  start with a namespace 
+```
+(ns sicp.ch1)
+```
+- write a function
+
+```
+(defn square
+  [num]
+  (* num num))
+```
+
+- invoke cider
+```
+C-c M-j
+```
+
+or 
+
+```
+M-x cider-jack-in
+```
+
+- compile
+
+```
+C-c M-k
+```
+
+- switch to `cider-repl localhost` buffer
+- change namespace to `sicp.ch1` 
+```
+(ns sicp.ch1)
+```
+- run it
+```
+(square 2)
+```
+
+[screenshot](https://goo.gl/photos/Y7PnVpg3raHVe1kc7)
